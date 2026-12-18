@@ -22,3 +22,5 @@ npm run dev
 ```
 
 Made by Irene Beidas
+
+Updated from GitHub for Lab 6.
