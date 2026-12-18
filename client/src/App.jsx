@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import StatsBar from "./components/StatsBar";
 import AddStudentForm from "./components/AddStudentForm";
 import StudentList from "./components/StudentList";
+import Footer from "./components/Footer";
 import initialStudents from "./data/students";
 import "./App.css";
 
@@ -25,6 +26,7 @@ function App() {
       <AddStudentForm onAdd={handleAdd} />
       <button className="sort-btn" onClick={handleSort}>Sort by grade</button>
       <StudentList students={students} onDelete={handleDelete} onToggle={handleToggle} />
+      <Footer />
     </Layout>
   );
 }
