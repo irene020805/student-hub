@@ -21,7 +21,7 @@ function App() {
 
   return (
     <Layout>
-      <Header title="Student Hub" subtitle="Student Hub 2026" />
+      <Header title="Student Hub" subtitle="My own Student Hub 2026" />
       <StatsBar total={students.length} enrolled={enrolledCount} />
       <AddStudentForm onAdd={handleAdd} />
       <button className="sort-btn" onClick={handleSort}>Sort by grade</button>
