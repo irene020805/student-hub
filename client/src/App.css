@@ -162,3 +162,62 @@
 .card button {
   white-space: nowrap;
 }
+
+.error {
+  background: #fde2ea;
+  color: #8a1c3c;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.rows {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: 1px solid #dde3f0;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.pager {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.muted {
+  opacity: 0.6;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* the cards used .row before, keep them plain */
+.card .row {
+  background: none;
+  border: none;
+  padding: 0;
+  justify-content: flex-start;
+}
+
+.form h3,
+.form .error {
+  width: 100%;
+  margin: 0;
+}
+
+.panel .form {
+  margin-top: 20px;
+}

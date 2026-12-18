@@ -1,5 +1,6 @@
 const path = require("path");
 const express = require("express");
+const cors = require("cors");
 const students = require("./data/students");
 
 const app = express();
@@ -83,6 +84,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(cors({ exposedHeaders: ["X-Total-Count"] }));
 app.use(express.json());
 app.use("/static", express.static(path.join(__dirname, "public")));
 
