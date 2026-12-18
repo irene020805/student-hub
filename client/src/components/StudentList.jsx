@@ -2,8 +2,10 @@ import StudentCard from "./StudentCard";
 
 function StudentList({ students, onDelete, onToggle }) {
   if (students.length === 0) {
-    return <p>No students yet.</p>;
+    return <p className="empty">No students match your filters.</p>;
   }
+
+  const bestGrade = Math.max(...students.map((s) => s.grade));
 
   return (
     <div className="list">
@@ -11,6 +13,7 @@ function StudentList({ students, onDelete, onToggle }) {
         <StudentCard
           key={student.id}
           student={student}
+          isTop={bestGrade > 0 && student.grade === bestGrade}
           onDelete={onDelete}
           onToggle={onToggle}
         />

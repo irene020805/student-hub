@@ -2,12 +2,14 @@ import Card from "./Card";
 import Badge from "./Badge";
 import LikeButton from "./LikeButton";
 
-function StudentCard({ student, onDelete, onToggle }) {
+function StudentCard({ student, isTop, onDelete, onToggle }) {
   return (
     <Card title={student.name}>
-      {student.grade < 50 && <Badge variant="danger">At risk</Badge>}
+      {student.grade > 0 && student.grade < 50 && <Badge variant="danger">At risk</Badge>}
+      {student.age < 20 && <Badge variant="info">Under 20</Badge>}
+      {isTop && <Badge variant="gold">Top of the list</Badge>}
       <p>Age: {student.age}</p>
-      <p>Grade: {student.grade}</p>
+      <p>Grade: {student.grade === 0 ? "not graded yet" : student.grade}</p>
       <div className="row">
         <button onClick={() => onToggle(student.id)}>Toggle enrolled</button>
         {student.enrolled ? (

@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import Header from "./components/Header";
 import StatsBar from "./components/StatsBar";
 import AddStudentForm from "./components/AddStudentForm";
+import StudentFilters from "./components/StudentFilters";
 import StudentList from "./components/StudentList";
 import StudentDirectory from "./components/StudentDirectory";
 import Footer from "./components/Footer";
@@ -10,11 +11,24 @@ import "./App.css";
 
 const API = "http://localhost:3000";
 
+const initialFilters = {
+  query: "",
+  enrolledOnly: false,
+  minGrade: "",
+  sortBy: "none",
+};
+
+const sorters = {
+  name: (a, b) => a.name.localeCompare(b.name),
+  grade: (a, b) => b.grade - a.grade,
+  age: (a, b) => a.age - b.age,
+};
+
 function App() {
   const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const enrolledCount = students.filter((s) => s.enrolled).length;
+  const [filters, setFilters] = useState(initialFilters);
 
   useEffect(() => {
     async function load() {
@@ -64,17 +78,38 @@ function App() {
 
   const handleToggle = (id) =>
     setStudents((prev) => prev.map((s) => (s.id === id ? { ...s, enrolled: !s.enrolled } : s)));
-  const handleSort = () => setStudents((prev) => [...prev].sort((a, b) => b.grade - a.grade));
+
+  // derived: the list that is shown, computed on every render
+  const query = filters.query.trim().toLowerCase();
+  let visible = students.filter(
+    (s) => s.name.toLowerCase().includes(query) || String(s.age) === query
+  );
+  if (filters.enrolledOnly) {
+    visible = visible.filter((s) => s.enrolled);
+  }
+  visible = visible.filter((s) => s.grade >= Number(filters.minGrade));
+  if (filters.sortBy !== "none") {
+    visible = [...visible].sort(sorters[filters.sortBy]);
+  }
+
+  function renderStudents() {
+    if (loading) return <p className="muted">Loading students...</p>;
+    if (error) return <p className="error">{error}</p>;
+    if (students.length === 0) return <p className="empty">No students yet. Add the first one above!</p>;
+    return (
+      <>
+        <StudentFilters filters={filters} setFilters={setFilters} />
+        <StudentList students={visible} onDelete={handleDelete} onToggle={handleToggle} />
+      </>
+    );
+  }
 
   return (
     <Layout>
       <Header title="Student Hub" subtitle="My own Student Hub 2026" />
-      <StatsBar total={students.length} enrolled={enrolledCount} />
+      <StatsBar students={visible} />
       <AddStudentForm onAdd={handleAdd} />
-      <button className="sort-btn" onClick={handleSort}>Sort by grade</button>
-      {loading && <p className="muted">Loading students...</p>}
-      {error && <p className="error">{error}</p>}
-      <StudentList students={students} onDelete={handleDelete} onToggle={handleToggle} />
+      {renderStudents()}
       <StudentDirectory />
       <Footer />
     </Layout>
